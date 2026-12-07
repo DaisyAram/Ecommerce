@@ -2,6 +2,9 @@
   "name": "store",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+  "node": "26.x"
+},
   "dependencies": {
     "@stripe/react-stripe-js": "^2.8.1",
     "@stripe/stripe-js": "^4.9.0",
