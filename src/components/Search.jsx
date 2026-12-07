@@ -1,32 +1,35 @@
-import React, { useContext, useEffect, useState } from 'react';
+import React, { useContext } from 'react';
 import { ShopContext } from '../context/Shop';
 import { assets } from '../assets/assets';
-import { useLocation } from 'react-router-dom';
 
 const Search = () => {
-  const location =useLocation();
-  const [visible, setVisible] = useState(false);
-  const {search, setSearch, showSearch, setShowSearch} = useContext(ShopContext);
-
-  useEffect(()=> {
-    if (location.pathname.includes('collections')) {
-      setVisible(true);
-    }
-    else {
-      setVisible(false);
-    }
-  }, [location])
+  const { search, setSearch, showSearch, setShowSearch } = useContext(ShopContext);
 
   return showSearch ? (
     <div className='search-bar-container'>
       <div className='search-bar'>
-        <input value={search} type='text' placeholder='  Search..' onChange={(e)=>setSearch(e.target.value)} className='input-container'/>
-        <img className='search-image'src={assets.search_icon} />
+        <input
+          value={search}
+          type='text'
+          placeholder='  Search..'
+          onChange={(e) => setSearch(e.target.value)}
+          className='input-container'
+        />
+        <img
+          className='search-image'
+          src={assets.search_icon}
+          alt="Search"
+        />
       </div>
-      <img onClick={()=>setShowSearch(false)} src={assets.x_mark} className='cross-icon'/>
-      
+
+      <img
+        onClick={() => setShowSearch(false)}
+        src={assets.x_mark}
+        className='cross-icon'
+        alt="Close search"
+      />
     </div>
-  ) :null;
-}
+  ) : null;
+};
 
 export default Search;
